@@ -1,0 +1,71 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "build",
+  "plugins": [
+    {
+      "package": "./custom-plugins/orchestrator",
+      "options": {
+        "enabled": true,
+        "agent": "build"
+      }
+    }
+  ],
+  "retries": {
+    "max_attempts": 2,
+    "initial_interval_ms": 10000,
+    "max_interval_ms": 30000,
+    "backoff_multiplier": 1
+  },
+  "provider": {
+    "OptopusAPI": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "OptopusAPI",
+      "options": {
+        "baseURL": "https://api.optopus.top/v1",
+        "apiKey": "REPLACE_WITH_YOUR_API_KEY",
+        "includeUsage": true
+      },
+      "models": {
+        "deepseek-v4.1-flash": {
+          "name": "DeepSeek V4.1 Flash",
+          "reasoning": true,
+          "interleaved": { "field": "reasoning_content" },
+          "limit": { "context": 1048576, "output": 128000 },
+          "variants": {
+            "low": { "reasoningEffort": "low" },
+            "medium": { "reasoningEffort": "medium" },
+            "high": { "reasoningEffort": "high" },
+            "xhigh": { "reasoningEffort": "xhigh" },
+            "max": { "reasoningEffort": "max" }
+          }
+        },
+        "gpt-6.2-sol": {
+          "name": "GPT 6.2 Sol",
+          "reasoning": true,
+          "interleaved": { "field": "reasoning_content" },
+          "limit": { "context": 1048576, "output": 128000 },
+          "variants": {
+            "low": { "reasoningEffort": "low" },
+            "medium": { "reasoningEffort": "medium" },
+            "high": { "reasoningEffort": "high" },
+            "xhigh": { "reasoningEffort": "xhigh" },
+            "max": { "reasoningEffort": "max" }
+          }
+        },
+        "gpt-6.2-astra": {
+          "name": "GPT 6.2 Astra",
+          "reasoning": true,
+          "interleaved": { "field": "reasoning_content" },
+          "limit": { "context": 1048576, "output": 128000 },
+          "variants": {
+            "low": { "reasoningEffort": "low" },
+            "medium": { "reasoningEffort": "medium" },
+            "high": { "reasoningEffort": "high" },
+            "xhigh": { "reasoningEffort": "xhigh" },
+            "max": { "reasoningEffort": "max" }
+          }
+        }
+      }
+    }
+  }
+}
