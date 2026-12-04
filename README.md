@@ -43,11 +43,11 @@ install.sh
 - **OpenCode 2.x** (the plugin uses the V2 plugin API; it will not work on V1).
 - A model provider. The examples reference `OptopusAPI/gpt-6.2-astra#high` and `OptopusAPI/gpt-6.2-sol#high`. If you use a different provider, edit the `model:` lines in `agents/*.md` (or delete them so the agent inherits the session model).
 
-## Install on another PC
+## Install
 
 ### 1. Install OpenCode and configure your provider
 
-Install OpenCode 2.x and make sure a provider/model works. You can reuse your existing `~/.config/opencode/opencode.json` or start from `opencode.example.json`.
+Install OpenCode 2.x and make sure a provider/model works. Then either use your existing `~/.config/opencode/opencode.json` or start from `opencode.example.json`.
 
 ### 2. Copy the agents and plugin
 
@@ -165,7 +165,7 @@ That is intentional. Subagent sessions (`worker`, `advisor`, ...) do not receive
 
 ## Quick self-test
 
-Run this on the new machine to confirm the plugin and agents:
+Run this to confirm the plugin and agents:
 
 ```bash
 opencode run --agent build --archived \
