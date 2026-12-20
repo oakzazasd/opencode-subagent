@@ -11,7 +11,7 @@ A portable **OpenCode 2.x** setup that turns the built-in `build` agent into a l
 | `researcher` | Docs, API facts, codebase questions | read-only (no edit) |
 | `worker` | Implements one slice of work | read/write, 60 steps |
 
-Plus an **orchestrator plugin** that makes `build` behave like a lead: it splits work into slices, launches `worker`s in parallel, and consults `advisor` / `code-review` / `researcher` when useful. The plugin is **toggleable**.
+Plus an **orchestrator plugin** that makes `build` behave like a lead: it plans the work, consults `advisor` when the plan involves a real choice or risk, splits work into slices, launches `worker`s in parallel, and uses `code-review` / `researcher` when useful. The plugin is **toggleable**.
 
 ## Why a plugin instead of a custom agent
 
@@ -137,7 +137,7 @@ OPENCODE_ORCHESTRATOR=0 opencode
 - **Models:** edit `model:` in `agents/*.md`. Remove the line to inherit the session model.
 - **Worker budget:** `steps: 60` in `agents/worker.md`. Raise it for bigger slices, or keep it and split work smaller.
 - **Which agent gets orchestrator mode:** in `custom-plugins/orchestrator/index.ts`, change `event.agent !== "build"` to your primary agent ID.
-- **Instructions:** edit `TEAM_PROMPT` in the same file. Keep the "delegate at least one slice" rule for the intended behavior.
+- **Instructions:** edit `TEAM_PROMPT` in the same file. Keep the "consult `advisor` if it would help" rule (Step 2) for advisor to actually get called, and keep the "delegate at least one slice" rule for the intended behavior.
 
 ## Windows
 
@@ -175,3 +175,12 @@ opencode run --agent build --archived \
 Expected with the plugin enabled: `YES` then `YES`.
 
 With `"enabled": false`: `NO` then `YES`.
+
+To verify the plan-then-advise rule, run a small task with a real design choice, without mentioning any agent name:
+
+```bash
+opencode run --agent build --archived \
+  "Build a tiny task queue: src/queue.js plus cli.js. Choose a simple persistence format, compare at least two options, and justify the pick in a README."
+```
+
+With the plugin enabled, the build session should draft a plan and then launch the `advisor` subagent before delegating to `worker`s or editing.
