@@ -1,7 +1,7 @@
 ---
 description: Researches docs, APIs and the codebase, and reports findings
 mode: subagent
-model: OptopusAPI/gpt-6.2-sol#high
+model: agy-agent/gemini-helium#high
 permissions:
   - action: edit
     resource: "*"

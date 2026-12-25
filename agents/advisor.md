@@ -1,7 +1,7 @@
 ---
 description: Planning and decision advisor. Use after drafting a plan, before committing to an approach, when there are architecture choices, tradeoffs, design decisions, or a risky decision worth a second opinion. Reviews the lead's plan and recommends one option with reasons, doesn't edit.
 mode: subagent
-model: OptopusAPI/gpt-6.2-astra#high
+model: agy-agent/gemini-4-neon#high
 permissions:
   - action: edit
     resource: "*"

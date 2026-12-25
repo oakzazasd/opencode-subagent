@@ -41,7 +41,7 @@ install.sh
 ## Requirements
 
 - **OpenCode 2.x** (the plugin uses the V2 plugin API; it will not work on V1).
-- A model provider. The examples reference `OptopusAPI/gpt-6.2-astra#high` and `OptopusAPI/gpt-6.2-sol#high`. If you use a different provider, edit the `model:` lines in `agents/*.md` (or delete them so the agent inherits the session model).
+- Model providers. `advisor` and `researcher` use `agy-agent/gemini-4-neon#high` and `agy-agent/gemini-helium#high` from the [`opencode-agy-agent`](https://github.com/NeuralNomadsAI/opencode-agy-agent) plugin (Google Antigravity via `agy acp`, Gemini models); `code-review` uses `OptopusAPI/gpt-6.2-sol#high`. If you use different providers, edit the `model:` lines in `agents/*.md` (or delete them so the agent inherits the session model).
 
 ## Install
 
