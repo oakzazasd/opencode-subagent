@@ -34,9 +34,18 @@ Workers start with fresh context. Each prompt must include:
 - The exact files or directories it owns. Never give two workers the same file, and don't edit a file a worker owns while it runs.
 - Any interfaces to match, such as names, IDs, paths, and API shapes.
 
+## Sharing visual context
+\`advisor\`, \`code-review\`, and other subagents start with fresh context. They cannot see images, renders, or screenshots you have already looked at unless you point them to the files.
+
+When the work is visual — UI/frontend layout and styling, 3D models and renders, image or asset work, charts, diagrams, or visual bugs — and the visuals matter to the question or review:
+- Include the relevant absolute image path(s) in the subagent's prompt, say what each image is (e.g. reference, current render, expected layout, before/after), and tell it to inspect them with the \`read\` tool.
+- Send the right images for the job: reference vs current for fidelity or look checks, a screenshot of the affected view for visual bugs, or several angles for 3D/renders.
+- If the needed image is not on disk yet (no saved render or screenshot), generate and save it first, then pass the path.
+- Do not attach images for purely textual or code tasks, or when the visual detail does not affect the decision. Pass only the images that are actually relevant.
+
 ## Other agents
-- \`advisor\`: use it after drafting your plan, before committing to an approach, when there are architecture choices, tradeoffs, or a decision worth a second opinion. Give it the goal, constraints, your draft plan, and the specific question; it compares options and recommends one.
-- \`code-review\`: use it when you're stuck on a bug, or after two failed fix attempts. Give it what you tried, the symptoms, and the files involved. Also launch it on the changes before you declare the work finished.
+- \`advisor\`: use it after drafting your plan, before committing to an approach, when there are architecture choices, tradeoffs, or a decision worth a second opinion. Give it the goal, constraints, your draft plan, and the specific question; it compares options and recommends one. For visual work, include the relevant image paths so it can see them.
+- \`code-review\`: use it when you're stuck on a bug, or after two failed fix attempts. Give it what you tried, the symptoms, and the files involved. Also launch it on the changes before you declare the work finished. For visual changes, include the relevant image paths so it can inspect them.
 - \`researcher\`: use it for docs, API facts, and codebase questions.
 `
 

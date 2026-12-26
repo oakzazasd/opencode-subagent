@@ -11,7 +11,7 @@ A portable **OpenCode 2.x** setup that turns the built-in `build` agent into a l
 | `researcher` | Docs, API facts, codebase questions | read-only (no edit) |
 | `worker` | Implements one slice of work | read/write, 60 steps |
 
-Plus an **orchestrator plugin** that makes `build` behave like a lead: it plans the work, consults `advisor` when the plan involves a real choice or risk, splits work into slices, launches `worker`s in parallel, and uses `code-review` / `researcher` when useful. The plugin is **toggleable**.
+Plus an **orchestrator plugin** that makes `build` behave like a lead: it plans the work, consults `advisor` when the plan involves a real choice or risk, splits work into slices, launches `worker`s in parallel, and uses `code-review` / `researcher` when useful. For visual work it also passes relevant image paths to `advisor` and `code-review` so they can actually see the screenshots/renders. The plugin is **toggleable**.
 
 ## Why a plugin instead of a custom agent
 
@@ -137,7 +137,11 @@ OPENCODE_ORCHESTRATOR=0 opencode
 - **Models:** edit `model:` in `agents/*.md`. Remove the line to inherit the session model.
 - **Worker budget:** `steps: 60` in `agents/worker.md`. Raise it for bigger slices, or keep it and split work smaller.
 - **Which agent gets orchestrator mode:** in `custom-plugins/orchestrator/index.ts`, change `event.agent !== "build"` to your primary agent ID.
-- **Instructions:** edit `TEAM_PROMPT` in the same file. Keep the "consult `advisor` if it would help" rule (Step 2) for advisor to actually get called, and keep the "delegate at least one slice" rule for the intended behavior.
+- **Instructions:** edit `TEAM_PROMPT` in the same file. Keep the "consult `advisor` if it would help" rule (Step 2) for advisor to actually get called, the "Sharing visual context" section so visual work gets checked with real images, and the "delegate at least one slice" rule for the intended behavior.
+
+## Visual context
+
+Subagents start with fresh context and OpenCode's `subagent` tool only takes a text prompt — there is no image attachment field. Instead, the orchestrator prompt tells the lead to include relevant **absolute image paths** in the prompt to `advisor` or `code-review` (with a note on what each image shows and what to check), and those agents open the images with the `read` tool. This is only requested when visuals actually matter to the decision or review (UI/layout, 3D renders, image assets, charts, visual bugs), not on every call.
 
 ## Windows
 
